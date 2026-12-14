@@ -26,10 +26,13 @@ jobs:
         with:
           gradle-version: '8.2.1'
 
-      - name: Instalar Android SDK
-        run: |
-          sdkmanager --licenses
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
+          accept-android-sdk-licenses: true
 
       - name: Compilar APK
         run: gradle assembleDebug
